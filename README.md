@@ -1,4 +1,4 @@
-# Mint Theory
+# CLEON
 
 A demo home-cleaning catalog built with React, Vite, Tailwind CSS, and GSAP.
 

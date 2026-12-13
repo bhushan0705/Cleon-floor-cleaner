@@ -20,11 +20,13 @@ main { @apply flex-1; }
 .site-header { @apply relative z-2 border-b border-black/10; background: #faf9f5; }
 .header-inner { padding-inline: clamp(17px, 3.6vw, 52px); @apply grid min-h-[68px] grid-cols-[1fr_auto_1fr] items-center; }
 .header-inner > :last-child { justify-self: end; }
-.brand { @apply inline-block w-fit text-3xl leading-none font-extrabold; font-family: Manrope, sans-serif; letter-spacing: -.085em; }
-.brand span { color: #8059da; padding-inline: 2px; }
+.brand { @apply inline-flex w-fit items-center gap-2.5 text-3xl leading-none font-extrabold; font-family: Manrope, sans-serif; letter-spacing: -.055em; }
+.brand-mark { @apply grid size-8 shrink-0 place-items-center rounded-xl; background: var(--mint); color: #51349a; }
 .site-nav { @apply flex items-center gap-8 text-sm font-semibold; }
 .site-nav a { padding-block: 23px; }
-.site-nav a:hover, .site-nav a.active { text-decoration: underline 2px #8c68e0; text-underline-offset: 7px; }
+.nav-label { position: relative; display: inline-block; }
+.nav-underline { position: absolute; inset: auto 0 -6px; height: 2px; border-radius: 2px; background: #8c68e0; transform: scaleX(0); transform-origin: left; }
+.site-nav a.active .nav-underline, .site-nav a:focus-visible .nav-underline { transform: scaleX(1); }
 .bag-toggle { @apply flex items-center gap-2 rounded-full border border-black/20 px-3 py-2 text-sm font-bold; }
 .icon-button { @apply inline-grid size-9 place-items-center rounded-full border border-black/20; }
 .icon-button:hover, .bag-toggle:hover { background: var(--purple); }
@@ -62,7 +64,9 @@ h1, h2 { font-family: Manrope, sans-serif; font-weight: 800; letter-spacing: -.0
 .story-strip .button { @apply ml-auto shrink-0; }
 .story-strip h2 { @apply mt-0 mb-1.5; }
 .site-footer { @apply py-8 text-[#f5f1fc]; background: var(--ink); }
-.site-footer .brand span { color: var(--purple); }
+.site-footer .brand-mark { background: var(--purple); color: var(--ink); }
+.footer-address { @apply space-y-1 text-sm leading-relaxed not-italic; }
+.footer-address a { @apply underline underline-offset-4; overflow-wrap: anywhere; }
 .site-footer nav a:hover { text-decoration: underline; }
 .footer-inner { @apply flex flex-wrap items-center justify-between gap-6; }
 

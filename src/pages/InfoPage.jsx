@@ -11,7 +11,7 @@ const questions = [
 export default function InfoPage({ isFaq }) {
   return (
     <section className="page-width inner-page">
-      <p className="eyebrow" data-enter><span className="status-dot" /> {isFaq ? 'HELP' : 'ABOUT MINT THEORY'}</p>
+      <p className="eyebrow" data-enter><span className="status-dot" /> {isFaq ? 'HELP' : 'ABOUT CLEON'}</p>
       <h1 data-enter>{isFaq ? 'Frequently asked questions.' : 'A little more fresh.'}</h1>
       {isFaq ? (
         <div className="faq-list">
@@ -24,9 +24,9 @@ export default function InfoPage({ isFaq }) {
         </div>
       ) : (
         <div className="detail-grid mt-8">
-          <img className="rounded-2xl" src="/mint-theory-hero.jpg" alt="The Mint Theory home care range" />
+          <img className="rounded-2xl" src="/mint-theory-hero.jpg" alt="Cleaning bottles on a lavender studio set" />
           <div className="detail-copy">
-            <p className="intro">Mint Theory is a home care concept built around the everyday reset. A wiped counter, a clear mirror and a freshly mopped floor can change how a room feels.</p>
+            <p className="intro">CLEON is a home care concept built around the everyday reset. A wiped counter, a clear mirror and a freshly mopped floor can change how a room feels.</p>
             <p className="intro mt-4">Our range brings purpose-built cleaners and fresh scents to four of the jobs you do most often.</p>
             <Link className="button mt-6" to="/shop">Explore the range <ArrowRight size={18} /></Link>
           </div>

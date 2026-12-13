@@ -16,7 +16,29 @@ const links = [
 ]
 
 function Brand() {
-  return <Link className="brand" to="/" aria-label="Mint Theory home">CLEON</Link>
+  return (
+    <Link className="brand" to="/" aria-label="CLEON home">
+      <span className="brand-mark" aria-hidden="true"><Sparkles size={17} /></span>
+      CLEON
+    </Link>
+  )
+}
+
+function animateNavLink(event, hovering) {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+  const link = event.currentTarget
+  const underline = link.querySelector('.nav-underline')
+
+  gsap.to(underline, {
+    scaleX: hovering || link.classList.contains('active') ? 1 : 0,
+    duration: 0.25,
+    ease: 'power2.out',
+    overwrite: true,
+    onComplete: () => {
+      if (!hovering) gsap.set(underline, { clearProps: 'transform' })
+    },
+  })
 }
 
 function NotFound() {
@@ -51,12 +73,12 @@ export default function App() {
 
   useLayoutEffect(() => {
     window.scrollTo(0, 0)
-    document.title = product ? product.name + ' | Mint Theory' : ({
-      '/': 'Mint Theory | Everyday Home Cleaning',
-      '/shop': 'Shop Home Cleaning | Mint Theory',
-      '/about': 'About | Mint Theory',
-      '/faq': 'FAQs | Mint Theory',
-    }[path] || 'Page Not Found | Mint Theory')
+    document.title = product ? product.name + ' | CLEON' : ({
+      '/': 'CLEON | Everyday Home Cleaning',
+      '/shop': 'Shop Home Cleaning | CLEON',
+      '/about': 'About | CLEON',
+      '/faq': 'FAQs | CLEON',
+    }[path] || 'Page Not Found | CLEON')
 
     const motion = gsap.matchMedia()
     motion.add('(prefers-reduced-motion: no-preference)', () => {
@@ -95,7 +117,18 @@ export default function App() {
           <Brand />
           <nav id="site-nav" className={menuOpen ? 'site-nav nav-open' : 'site-nav'} aria-label="Main navigation">
             {links.map(([label, href]) => (
-              <NavLink key={href} to={href} onClick={() => setMenuOpen(false)}>{label}</NavLink>
+              <NavLink
+                key={href}
+                to={href}
+                onClick={() => setMenuOpen(false)}
+                onPointerEnter={(event) => animateNavLink(event, true)}
+                onPointerLeave={(event) => animateNavLink(event, false)}
+              >
+                <span className="nav-label">
+                  {label}
+                  <span className="nav-underline" aria-hidden="true" />
+                </span>
+              </NavLink>
             ))}
           </nav>
           <div className="flex items-center gap-2">
@@ -124,7 +157,12 @@ export default function App() {
           <nav className="flex flex-wrap gap-5 text-sm" aria-label="Footer navigation">
             {links.slice(1).map(([label, href]) => <Link key={href} to={href}>{label}</Link>)}
           </nav>
-          <p className="text-sm">Demo storefront · Sample prices</p>
+          <address className="footer-address">
+            <p>Manufactured by <strong>Trishul Infinity</strong></p>
+            <p>Sambhapur, Taluka Hatkanangle</p>
+            <p>District Kolhapur, Maharashtra 416122</p>
+            <Link to="mailto:trishulinfinity01@gmail.com">trishulinfinity01@gmail.com</Link>
+          </address>
         </div>
       </footer>
       <Bag dialog={dialog} bag={bag} changeQuantity={changeQuantity} />
